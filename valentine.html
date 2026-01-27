@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }.card {
+  background: white;
+  padding: 35px 25px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  max-width: 360px;
+  width: 92%;
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 { color: #e63946; margin-bottom: 5px; }
+h2 { color: #e63946; }
+p { color: #555; font-size: 15px; }
+
+.names {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.photos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.photos img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e63946;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#yesBtn { background: #e63946; color: white; }
+#yesBtn:hover { transform: scale(1.1); }
+
+#noBtn {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.nickname {
+  margin-top: 10px;
+  font-style: italic;
+  color: #777;
+}
+
+  </style>
+</head>
+<body><div class="card" id="card">
+  <h1>Hey My Love ❤️</h1>
+  <div class="names">Ayush 💖 Anjali</div>  <div class="photos">
+    <img src="your_photo.jpg" alt="Your Photo">
+    <img src="her_photo.jpg" alt="Her Photo">
+  </div>  <p>
+    To my <b>Princess 👑</b>, my <b>Sunshine ☀️</b>, my <b>Heartbeat 💓</b> —
+    life feels perfect with you.
+  </p>  <h2>Will you be my Valentine? 💌</h2>  <div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn" disabled>No 🙈</button>
+  </div>  <div class="nickname">
+    Forever yours, <br> your Teddy 🧸
+  </div>
+</div><div class="hearts" id="hearts"></div><script>
+  const yesBtn = document.getElementById('yesBtn');
+  const card = document.getElementById('card');
+  const hearts = document.getElementById('hearts');
+
+  yesBtn.addEventListener('click', () => {
+    card.innerHTML = `
+      <h1>She Said YES!! 🥰💍</h1>
+      <div class="names">Ayush 💖 Anjali</div>
+      <p>
+        My Princess 👑, my Love ❤️, my Forever ♾️<br><br>
+        This Valentine’s Day is officially ours 💕
+      </p>
+      <h2>Our Date is ON 💑</h2>
+      <p>Dinner 🍽️ • Laughs 😂 • Endless Love ❤️</p>
+    `;
+    createHearts();
+  });
+
+  function createHearts() {
+    for (let i = 0; i < 45; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+      hearts.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  }
+</script></body>
+</html>
